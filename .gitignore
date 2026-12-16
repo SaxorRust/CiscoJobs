@@ -1,0 +1,47 @@
+# Instaladores, imágenes ISO y paquetes pesados (Cisco CML / Packet Tracer)
+CMLcontDesc/
+*.iso
+*.zip
+*.tar.gz
+*.tgz
+*.7z
+*.rar
+*.deb
+*.rpm
+*.exe
+*.msi
+
+# Volcados de sistema y bitácoras locales privadas
+volcadosSystem/
+volcadoSystem/
+*.log
+
+# Discos e imágenes de máquinas virtuales / nodos de red
+*.qcow2
+*.vmdk
+*.vdi
+*.ova
+*.ovf
+*.img
+*.bin
+
+# Secretos, llaves y variables de entorno
+.env
+.env.*
+*.pem
+*.key
+*.ppk
+
+# Archivos temporales y del sistema operativo
+*.tmp
+*.bak
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# Entornos virtuales / cachés locales (si se agregan scripts Python/Ansible)
+__pycache__/
+*.py[cod]
+.venv/
+venv/
