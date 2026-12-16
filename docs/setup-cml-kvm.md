@@ -40,3 +40,9 @@ cat /sys/module/kvm_intel/parameters/nested
 echo "options kvm_intel nested=1" | sudo tee /etc/modprobe.d/kvm-intel.conf
 sudo modprobe -r kvm_intel && sudo modprobe kvm_intel
 ```
+
+## 3. Permisos de usuario y despliegue de CML
+
+Verifica que tu usuario pertenezca a los grupos `libvirt` y `kvm` (`groups`); si acabas de agregarlos (`sudo usermod -aG libvirt,kvm "$USER"`), reinicia la sesión antes de operar con `virsh`.
+
+Para el despliegue paso a paso y hallazgos de **CML 2.11.0**, consulta [`setup-cml-2.11-kvm.md`](setup-cml-2.11-kvm.md).
