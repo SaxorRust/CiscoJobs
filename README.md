@@ -4,7 +4,9 @@ Repositorio de laboratorios, topologías y configuraciones de red desarrolladas 
 
 ## Contenido del repositorio
 
-- [`docs/`](docs/) — Guías técnicas y notas de preparación del entorno de virtualización.
+- [`docs/`](docs/) — Guías técnicas y notas de preparación del entorno:
+  - [`setup-cml-kvm.md`](docs/setup-cml-kvm.md) — Preparación de KVM/libvirt para Cisco Modeling Labs (CML).
+  - [`setup-packet-tracer-kali.md`](docs/setup-packet-tracer-kali.md) — Instalación y hallazgos de Cisco Packet Tracer 9.0.1 en Kali Rolling.
 - [`labs/`](labs/) — Laboratorios organizados de forma modular (topología, direccionamiento, configuraciones y verificación).
 
 ## Índice de laboratorios

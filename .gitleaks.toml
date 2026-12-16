@@ -1,0 +1,74 @@
+title = "CiscoJobs Secret Scanning Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Global allowlist for scanner config and documented placeholder examples"
+paths = [
+  '''^\.gitleaks\.toml$''',
+]
+regexTarget = "match"
+regexes = [
+  '''(?i)(<[^>]+>|EXAMPLE|PLACEHOLDER|CHANGEME|DUMMY|YOUR_[A-Z0-9_]+)''',
+]
+
+[[rules]]
+id = "cisco-type7-password"
+description = "Cisco IOS Type 7 obfuscated password (trivially reversible)"
+regex = '''(?i)\b(?:password|key-string|secret)\s+7\s+([0-9A-Fa-f]{4,})'''
+secretGroup = 1
+tags = ["cisco", "password", "reversible"]
+
+[[rules]]
+id = "cisco-type5-md5-secret"
+description = "Cisco IOS Type 5 MD5 secret hash"
+regex = '''(?i)\b(?:enable\s+secret|username\s+\S+\s+(?:privilege\s+\d+\s+)?secret)\s+5\s+(\$1\$[A-Za-z0-9./$]{10,})'''
+secretGroup = 1
+tags = ["cisco", "hash"]
+
+[[rules]]
+id = "cisco-type8-type9-secret"
+description = "Cisco IOS Type 8/9 PBKDF2/scrypt secret hash"
+regex = '''(?i)\b(?:enable\s+secret|username\s+\S+\s+(?:privilege\s+\d+\s+)?secret)\s+[89]\s+(\$[89]\$[A-Za-z0-9./$]{10,})'''
+secretGroup = 1
+tags = ["cisco", "hash"]
+
+[[rules]]
+id = "cisco-snmp-community"
+description = "Non-placeholder Cisco SNMP community string"
+regex = '''(?i)\bsnmp-server\s+community\s+(\S+)'''
+secretGroup = 1
+tags = ["cisco", "snmp"]
+
+  [[rules.allowlists]]
+  regexTarget = "secret"
+  regexes = [
+    '''(?i)^(?:public|private|LAB_RO|LAB_RW|RO_COMMUNITY|RW_COMMUNITY)$''',
+  ]
+
+[[rules]]
+id = "cisco-aaa-or-vpn-key"
+description = "Cisco IKE/TACACS/RADIUS pre-shared key"
+regex = '''(?i)\b(?:crypto\s+isakmp\s+key|pre-shared-key|tacacs-server\s+key|radius-server\s+key)\s+(?:0\s+)?(\S+)'''
+secretGroup = 1
+tags = ["cisco", "vpn", "aaa"]
+
+  [[rules.allowlists]]
+  regexTarget = "secret"
+  regexes = [
+    '''(?i)^(?:LAB_KEY|EXAMPLE_KEY)$''',
+  ]
+
+[[rules]]
+id = "cml-or-ansible-password"
+description = "Hardcoded CML or Ansible lab credential"
+regex = '''(?i)\b(?:VIRL2_PASS|CML_PASS|CML_PASSWORD|ANSIBLE_PASSWORD|ANSIBLE_BECOME_PASS)\s*[:=]\s*['"]?([^\s'"]{4,})'''
+secretGroup = 1
+tags = ["cml", "ansible", "credential"]
+
+  [[rules.allowlists]]
+  regexTarget = "secret"
+  regexes = [
+    '''^\$\{\{''',
+  ]
