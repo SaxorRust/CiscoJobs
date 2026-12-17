@@ -191,3 +191,31 @@ virsh --connect qemu:///system change-media cml2 sdb --eject --config
 virsh --connect qemu:///system vol-delete --pool default cml2_2.11.0-4_amd64-4.iso
 virsh --connect qemu:///system vol-delete --pool default refplat-20261113-free.iso
 ```
+
+---
+
+## 5. Arranque rápido y acceso diario (`scripts/cml.sh`)
+
+El repositorio incluye [`scripts/cml.sh`](../scripts/cml.sh) para iniciar la red y la VM de CML en un solo comando, esperar la concesión DHCP más reciente asociada a la interfaz de la VM y mostrar las URLs y el comando de acceso VNC:
+
+```bash
+# Arrancar CML y mostrar URLs + comando VNC
+./scripts/cml.sh
+
+# Arrancar CML y abrir la consola VNC automáticamente
+./scripts/cml.sh --vnc   # o ./scripts/cml.sh vnc
+
+# Consultar estado actual, IP, URLs y puerto VNC
+./scripts/cml.sh status
+
+# Apagado ordenado (ACPI shutdown)
+./scripts/cml.sh stop
+```
+
+Para invocarlo desde cualquier directorio como `cml` (si `~/.local/bin` forma parte de `$PATH`):
+
+```bash
+mkdir -p ~/.local/bin
+ln -sf "$(pwd)/scripts/cml.sh" ~/.local/bin/cml
+```
+
